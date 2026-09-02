@@ -105,25 +105,25 @@ flowchart LR
 
 ```
 DesktopQualityInspector/
-â”œâ”€â”€ assets/                # Demo media referenced by this README (e.g. demo.gif)
-â”‚   â””â”€â”€ README.md
-â”œâ”€â”€ data/                  # Dataset documentation - images are versioned on Roboflow, not in git
-â”‚   â””â”€â”€ README.md
-â”œâ”€â”€ models/                # Trained weights - best.pt is gitignored, see models/README.md
-â”‚   â””â”€â”€ README.md
-â”œâ”€â”€ notebooks/             # Step-by-step Google Colab training recipe
-â”‚   â””â”€â”€ README.md
-â”œâ”€â”€ scripts/
-â”‚   â””â”€â”€ list_cameras.py    # Utility to find the correct webcam / DroidCam index
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ config.py          # Model path, camera source, confidence threshold, class colors
-â”‚   â””â”€â”€ live_inference.py  # Main entry point - real-time detection loop
-â”œâ”€â”€ tests/
-â”‚   â””â”€â”€ test_smoke.py      # Configuration/dependency smoke tests
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ LICENSE
-â”œâ”€â”€ requirements.txt
-â””â”€â”€ README.md
+├── assets/                # Demo media referenced by this README (e.g. demo.gif)
+│   └── README.md
+├── data/                  # Dataset documentation - images are versioned on Roboflow, not in git
+│   └── README.md
+├── models/                # Trained weights - best.pt is gitignored, see models/README.md
+│   └── README.md
+├── notebooks/             # Step-by-step Google Colab training recipe
+│   └── README.md
+├── scripts/
+│   └── list_cameras.py    # Utility to find the correct webcam / DroidCam index
+├── src/
+│   ├── config.py          # Model path, camera source, confidence threshold, class colors
+│   └── live_inference.py  # Main entry point - real-time detection loop
+├── tests/
+│   └── test_smoke.py      # Configuration/dependency smoke tests
+├── .gitignore
+├── LICENSE
+├── requirements.txt
+└── README.md
 ```
 
 ## Getting Started
