@@ -29,11 +29,6 @@ Many quality checks come down to a single yes/no question that's normally answer
 - [Contributing](#contributing)
 - [License](#license)
 
-## Preview
-
-> ?? Demo GIF coming soon — model training in progress.
-
-*Green box for `lever_open`, red for `lever_closed`, updated live frame by frame - see [Usage](#usage).*
 
 ## Features
 
@@ -60,7 +55,7 @@ The following are open, known characteristics of the current pipeline rather tha
 
 ## How It Works
 
-```mermaid
+```
 flowchart LR
     A[Data Collection] --> B[Roboflow Annotation]
     B --> C[Colab Training]
