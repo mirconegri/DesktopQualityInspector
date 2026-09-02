@@ -6,6 +6,10 @@
 [![Status](https://img.shields.io/badge/Status-Prototype-orange?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
+
+> 🌐 **<a href="https://desktopqualityinspector.mirconegri.com" target="_blank">Visit the official project website</a>**
+
+
 Real-time visual state detection for mechanical components: a custom-trained YOLO model watches a live camera feed and classifies whether the inspected part is in one state or another - e.g. open or closed - drawing a color-coded bounding box on screen the instant it changes.
 
 Many quality checks come down to a single yes/no question that's normally answered by eye or with a dedicated sensor wired into a control system. DesktopQualityInspector answers it with a camera instead, building the entire pipeline - data collection, annotation, training, and inference - on consumer hardware and free-tier cloud services: a phone doubles as the camera via [DroidCam](https://dev47apps.com/), [Roboflow](https://roboflow.com) handles annotation and dataset versioning, [Google Colab](https://colab.research.google.com) provides free GPU training, and inference runs locally through [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) and OpenCV. The bundled example uses a simple two-state mechanical lever, but the pipeline is class-agnostic: relabel any two states you can photograph, retrain, and `config.py` / `live_inference.py` work unchanged.
