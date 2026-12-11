@@ -6,9 +6,7 @@
 [![Status](https://img.shields.io/badge/Status-Prototype-orange?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-
-> 🌐 **<a href="https://desktopqualityinspector.mirconegri.com" target="_blank">Visit the official project website</a>**
-
+> **[Visit the project website](https://desktopqualityinspector.mirconegri.com)**
 
 Real-time visual state detection for mechanical components: a custom-trained YOLO model watches a live camera feed and classifies whether the inspected part is in one state or another - e.g. open or closed - drawing a color-coded bounding box on screen the instant it changes.
 
@@ -16,7 +14,6 @@ Many quality checks come down to a single yes/no question that's normally answer
 
 ## Table of Contents
 
-- [Preview](#preview)
 - [Features](#features)
 - [Limitations](#limitations)
 - [How It Works](#how-it-works)
@@ -27,12 +24,11 @@ Many quality checks come down to a single yes/no question that's normally answer
 - [Usage](#usage)
 - [Building Your Own Dataset](#building-your-own-dataset)
 - [Training the Model](#training-the-model)
-- [Configuration](#configuration)
+- [Configuration and Environment](#configuration-and-environment)
 - [Testing](#testing)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
-
 
 ## Features
 
@@ -53,7 +49,7 @@ The following are open, known characteristics of the current pipeline rather tha
 
 - Detection quality depends far more on training-data diversity (lighting, angle, background) than on raw photo count - a small but varied dataset consistently outperforms a large but repetitive one
 - `cv2.CAP_DSHOW` is used explicitly to avoid a black-screen issue with virtual webcams on Windows (see [Design Decisions](#design-decisions)) - running on Linux or macOS requires adjusting the backend in `open_camera()`
-- Inference runs on CPU by default; 10-“15 FPS is adequate for a live desk-level demo but not for high-speed production-line throughput without a dedicated inference GPU or edge accelerator
+- Inference runs on CPU by default; 10-15 FPS is adequate for a live desk-level demo but not for high-speed production-line throughput without a dedicated inference GPU or edge accelerator
 - The bundled example is a single binary state pair (`lever_open` / `lever_closed`); multiple simultaneous objects or more than two classes per frame are supported by the underlying model but untested against this project's dataset
 - Streaming over Wi-Fi (DroidCam) introduces latency and is more sensitive to network quality than a wired USB camera
 
@@ -104,7 +100,7 @@ flowchart LR
 
 ```
 DesktopQualityInspector/
-├── assets/                # Demo media referenced by this README (e.g. demo.gif)
+├── assets/                # Demo media — see assets/README.md (no demo GIF committed yet)
 │   └── README.md
 ├── data/                  # Dataset documentation - images are versioned on Roboflow, not in git
 │   └── README.md
@@ -177,7 +173,7 @@ A window opens with the live feed, a color-coded bounding box and confidence sco
 
 The repository ships without a bundled dataset - bring your own photos of the states you want to classify.
 
-1. **Capture photos** of the object in each state, varying angle, distance, lighting, and background between shots. Aim for a balanced set across at least 5-“6 distinct angles and several lighting conditions - variety matters far more than raw volume.
+1. **Capture photos** of the object in each state, varying angle, distance, lighting, and background between shots. Aim for a balanced set across at least 5-6 distinct angles and several lighting conditions - variety matters far more than raw volume.
 2. **Annotate on [Roboflow](https://roboflow.com)** - create a free Object Detection project, upload your photos, and draw one bounding box per image, labeling each with a class name that matches [`src/config.py`](src/config.py)'s `CLASS_COLORS` keys **exactly**.
 3. **Generate a dataset version**, optionally with light augmentation (rotation, brightness, blur) to multiply a small dataset for free, then export in **YOLO11** (or **YOLO26**) format and copy the generated download snippet for the training notebook.
 
@@ -201,9 +197,9 @@ results = model.train(
 )
 ```
 
-Validate with `model.val()` and check `metrics.box.map50` - for a simple binary-state task this should land above roughly 0.85-“0.90; a lower score usually points to a dataset issue (class imbalance, ambiguous frames) rather than a model issue. Download the resulting `best.pt`, place it in `models/`, and record the achieved metrics in [`models/README.md`](models/README.md).
+Validate with `model.val()` and check `metrics.box.map50` - for a simple binary-state task this should land above roughly 0.85-0.90; a lower score usually points to a dataset issue (class imbalance, ambiguous frames) rather than a model issue. Download the resulting `best.pt`, place it in `models/`, and record the achieved metrics in [`models/README.md`](models/README.md).
 
-## Configuration
+## Configuration and Environment
 
 Runtime defaults live in [`src/config.py`](src/config.py) so they can be changed once instead of edited across scripts:
 
@@ -212,7 +208,7 @@ Runtime defaults live in [`src/config.py`](src/config.py) so they can be changed
 | `DEFAULT_MODEL_PATH` | `models/best.pt` | Path to the trained weights file |
 | `DEFAULT_SOURCE` | `0` | Webcam index used when `--source` is not passed |
 | `DEFAULT_CONFIDENCE` | `0.5` | Minimum confidence to display a detection |
-| `CLASS_COLORS` | `lever_open` â†’ green, `lever_closed` â†’ red | BGR color per class - keys must match the class names used on Roboflow exactly |
+| `CLASS_COLORS` | `lever_open`: green, `lever_closed`: red | BGR color per class - keys must match the class names used on Roboflow exactly |
 
 No `.env` file or stored API keys are required to run inference locally. A Roboflow API key is only ever pasted transiently into the Colab training notebook and is never part of this repository.
 
@@ -237,23 +233,10 @@ Natural next steps for extending this pipeline beyond a single binary state:
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes with a clear message
-4. Open a Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
-For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/DesktopQualityInspector/issues).
-
-### Author
-
-**Mirco Negri** - Computer Science @ UniTrento
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-00599C?style=for-the-badge&logo=globe&logoColor=white)](https://mirconegri.github.io/Portfolio/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mirconegri)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mirco-negri-263810225)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mirconegri06@gmail.com)
+Maintained by **Mirco Negri** — Computer Science @ UniTrento.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
