@@ -14,6 +14,7 @@ Many quality checks come down to a single yes/no question that's normally answer
 
 ## Table of Contents
 
+- [Preview](#preview)
 - [Features](#features)
 - [Limitations](#limitations)
 - [How It Works](#how-it-works)
@@ -30,6 +31,11 @@ Many quality checks come down to a single yes/no question that's normally answer
 - [Contributing](#contributing)
 - [License](#license)
 
+## Preview
+
+![Inspection pipeline diagram](assets/pipeline.png)
+
+How a frame travels from the camera to the live verdict. Diagram of `src/live_inference.py`: the operator window draws the same boxes and labels on the real feed.
 ## Features
 
 - **Real-time state detection** - bounding boxes and class labels overlaid on a live webcam feed, updated every frame
@@ -100,7 +106,7 @@ flowchart LR
 
 ```
 DesktopQualityInspector/
-├── assets/                # Demo media — see assets/README.md (no demo GIF committed yet)
+├── assets/                # Demo media and README images — see assets/README.md
 │   └── README.md
 ├── data/                  # Dataset documentation - images are versioned on Roboflow, not in git
 │   └── README.md
