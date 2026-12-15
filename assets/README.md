@@ -2,6 +2,7 @@
 
 Drop here any media referenced by the README, typically:
 
+- `pipeline.png` — diagram of the inspection pipeline, shown in the README.
 - `demo.gif` — a short screen recording of `live_inference.py` correctly
   classifying `lever_open` / `lever_closed` in real time. This is the single
   highest-impact addition you can make to this repo for a recruiter or tech
