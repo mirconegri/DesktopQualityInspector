@@ -6,7 +6,11 @@ They just confirm the project's basic wiring is sound — useful as a cheap
 CI check before pushing.
 
 Run with:
+    pip install -r requirements.txt -r requirements-dev.txt
     pytest tests/
+
+The import test needs the runtime dependencies installed; no camera,
+model, or GPU is needed.
 """
 
 import sys
@@ -23,7 +27,14 @@ def test_config_has_required_keys():
     assert hasattr(config, "DEFAULT_MODEL_PATH")
     assert hasattr(config, "DEFAULT_SOURCE")
     assert hasattr(config, "DEFAULT_CONFIDENCE")
+    assert hasattr(config, "DEFAULT_IMGSZ")
     assert hasattr(config, "CLASS_COLORS")
+
+
+def test_default_imgsz_is_positive():
+    """Inference resolution must be a positive pixel size."""
+    assert isinstance(config.DEFAULT_IMGSZ, int)
+    assert config.DEFAULT_IMGSZ > 0
 
 
 def test_confidence_threshold_is_valid():
