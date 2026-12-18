@@ -2,15 +2,21 @@
 list_cameras.py
 
 Quick utility to discover which camera index corresponds to which device
-on Windows. Useful when you have both the Surface's built-in webcam AND
-DroidCam's virtual camera available — they rarely use index 0 and 1 in the
-order you'd expect.
+on Windows. Useful when you have both a built-in webcam AND DroidCam's
+virtual camera available - they rarely use index 0 and 1 in the order
+you'd expect.
 
 Usage:
     python scripts/list_cameras.py
 
-For each index found, a window opens showing the live feed and the index
-number. Press any key to move to the next index, or 'q' to stop scanning.
+Indices 0-5 are tried (MAX_INDEX_TO_TRY). For each index that opens and
+returns a frame, a window shows that single still frame with the index
+number overlaid - it is not a live preview. Press any key to move to the
+next index, or 'q' to stop scanning. Indices that fail to open or return
+no frame are skipped silently.
+
+CAP_DSHOW is a Windows backend: on Linux/macOS, drop or replace it here
+and in src/live_inference.py's open_camera().
 """
 
 import cv2
