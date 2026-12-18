@@ -4,13 +4,16 @@ live_inference.py
 Real-time object detection for the "Desktop Quality Inspector" project.
 
 Captures a live video feed from a webcam (including virtual webcams such as
-DroidCam), runs a custom-trained YOLO model on every frame, and overlays
-bounding boxes + class labels showing the predicted state of the inspected
-object (e.g. "lever_open" / "lever_closed").
+DroidCam), runs a custom-trained YOLO model on every frame, and overlays a
+bounding box + class label + confidence for every detection above the
+confidence threshold (e.g. "lever_open" / "lever_closed"). Each frame is
+judged independently: there is no temporal smoothing, no single verdict,
+and no OK/check mapping - several boxes, including both classes, can be
+drawn on the same frame.
 
 Usage:
     python src/live_inference.py
-    python src/live_inference.py --model models/best.pt --source 1 --conf 0.6
+    python src/live_inference.py --model models/best.pt --source 1 --conf 0.6 --imgsz 640
 
 Press 'q' in the video window to quit.
 """
@@ -22,7 +25,13 @@ from pathlib import Path
 import cv2
 from ultralytics import YOLO
 
-from config import CLASS_COLORS, DEFAULT_CONFIDENCE, DEFAULT_MODEL_PATH, DEFAULT_SOURCE
+from config import (
+    CLASS_COLORS,
+    DEFAULT_CONFIDENCE,
+    DEFAULT_IMGSZ,
+    DEFAULT_MODEL_PATH,
+    DEFAULT_SOURCE,
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -49,7 +58,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--imgsz",
         type=int,
-        default=640,
+        default=DEFAULT_IMGSZ,
         help="Inference resolution. Lower = faster but less accurate.",
     )
     return parser.parse_args()
@@ -64,6 +73,8 @@ def open_camera(source: str) -> cv2.VideoCapture:
 
     # CAP_DSHOW avoids the common black-screen issue with virtual cameras
     # (like DroidCam) on Windows when using the default MSMF backend.
+    # It is a Windows backend: on Linux/macOS, drop or replace it here
+    # and in scripts/list_cameras.py.
     if isinstance(cam_source, int):
         cap = cv2.VideoCapture(cam_source, cv2.CAP_DSHOW)
     else:
@@ -144,7 +155,9 @@ def main() -> None:
 
             frame = draw_detections(frame, result, args.conf)
 
-            # Compute and overlay FPS so you can judge real-time performance.
+            # Overlay the instantaneous frame rate (1 / time since the
+            # previous frame, capture and drawing included) so you can
+            # judge real-time performance. It is not averaged.
             current_time = time.time()
             fps = 1.0 / (current_time - prev_time) if current_time != prev_time else 0.0
             prev_time = current_time
