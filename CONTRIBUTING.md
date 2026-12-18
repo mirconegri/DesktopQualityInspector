@@ -13,8 +13,8 @@ For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/Desktop
 
 ## Guidelines
 
-- Do not commit dataset images or trained weights (`best.pt`) — both are intentionally gitignored. Document how to reproduce them in `data/README.md` and `models/README.md` instead.
-- Keep runtime defaults in `src/config.py` only; do not hard-code model paths, camera sources, or thresholds in other scripts.
-- Class names in `src/config.py` (`CLASS_COLORS` keys) must match the class names used on Roboflow exactly.
-- Run the smoke tests before opening a PR: `pip install pytest && pytest tests/` — they need no camera, model, or GPU.
+- Do not commit dataset images or trained weights (`best.pt`) — both are intentionally gitignored. Document how to produce your own in `data/README.md` and `models/README.md` instead.
+- Keep inference runtime defaults in `src/config.py` (model path, camera source, confidence, image size); do not hard-code them in other scripts. Script-local constants such as the camera scanner's `MAX_INDEX_TO_TRY` stay in their script.
+- Class names in `src/config.py` (`CLASS_COLORS` keys) must match the class names used on Roboflow exactly for a class to get its custom color; classes without an entry render white.
+- Run the smoke tests before opening a PR: `pip install -r requirements.txt -r requirements-dev.txt && pytest tests/` — they need no camera, model, or GPU, but the import test needs the runtime dependencies installed.
 - If you add a dependency, add it to `requirements.txt` with a minimum version and note it in the Tech Stack table in `README.md`.
